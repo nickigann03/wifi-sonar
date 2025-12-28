@@ -1,0 +1,294 @@
+/**
+ * Lock-On Modal Styles
+ */
+
+.lockon-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.lockon-modal {
+    width: 500px;
+    max-height: 80vh;
+    background: #050505;
+    border: 2px solid #00ff00;
+    box-shadow:
+        0 0 40px rgba(0, 255, 0, 0.2),
+        inset 0 0 60px rgba(0, 0, 0, 0.8);
+    animation: modalSlide 0.3s ease;
+    overflow: hidden;
+}
+
+@keyframes modalSlide {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(90deg, #001a00, #002200);
+    border-bottom: 1px solid #003300;
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.header-decoration .bracket {
+    color: #004400;
+    font-size: 18px;
+}
+
+.header-decoration .icon {
+    color: #00ff00;
+    margin: 0 4px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.modal-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #00ff00;
+    letter-spacing: 3px;
+    margin: 0;
+    flex: 1;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.close-btn {
+    background: none;
+    border: 1px solid #003300;
+    color: #00ff00;
+    font-size: 24px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: #00ff00;
+    color: #000;
+}
+
+.terminal-output {
+    padding: 16px 20px;
+    background: #020502;
+    border-bottom: 1px solid #002200;
+    min-height: 120px;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.analysis-text {
+    color: #00aa00;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.cursor {
+    color: #00ff00;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.target-data {
+    padding: 16px 20px;
+    max-height: 350px;
+    overflow-y: auto;
+    animation: dataFade 0.5s ease;
+}
+
+@keyframes dataFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.data-section {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #006600;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.data-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.data-item .label {
+    font-size: 9px;
+    color: #004400;
+    letter-spacing: 1px;
+}
+
+.data-item .value {
+    font-size: 12px;
+    color: #00cc00;
+}
+
+.data-item .value.highlight {
+    color: #00ff00;
+    font-weight: 600;
+}
+
+.data-item .value.mono {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #00aaaa;
+}
+
+.data-item .value.safe {
+    color: #00ffff;
+}
+
+.data-item .value.danger {
+    color: #ff4444;
+}
+
+.signal-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.signal-meter {
+    flex: 1;
+    height: 8px;
+    background: #001100;
+    border: 1px solid #003300;
+}
+
+.signal-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #003300, #00ff00);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+    transition: width 0.5s ease;
+}
+
+.signal-percent {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    color: #00ff00;
+    min-width: 40px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.status-badge.safe {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid #00ffff;
+    color: #00ffff;
+}
+
+.status-badge.danger {
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    animation: dangerPulse 1s infinite;
+}
+
+@keyframes dangerPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    background: #010301;
+    border-top: 1px solid #002200;
+}
+
+.timestamp {
+    font-size: 10px;
+    color: #004400;
+    letter-spacing: 1px;
+}

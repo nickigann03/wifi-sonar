@@ -1,0 +1,347 @@
+/* 
+ * 📡 WIFI-SONAR - Cyberpunk Military Radar Theme
+ * Deep Void Black + Phosphor Green + Neon Cyan
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* Core Colors */
+  --void-black: #050505;
+  --grid-green: #003300;
+  --phosphor-green: #00ff00;
+  --phosphor-green-dim: #00cc00;
+  --safe-cyan: #00ffff;
+  --danger-red: #ff0000;
+  --warning-amber: #ff9900;
+  
+  /* Extended Palette */
+  --terminal-green: #0a0f0a;
+  --border-green: #00aa00;
+  --text-green: #00ff00;
+  --text-green-dim: #00aa00;
+  --glow-green: rgba(0, 255, 0, 0.3);
+  --glow-cyan: rgba(0, 255, 255, 0.3);
+  --glow-red: rgba(255, 0, 0, 0.4);
+  
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-mono);
+  background: var(--void-black);
+  color: var(--phosphor-green);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scanline Effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 0, 0.03) 2px,
+    rgba(0, 255, 0, 0.03) 4px
+  );
+  z-index: 9999;
+}
+
+/* Selection styling */
+::selection {
+  background: var(--phosphor-green);
+  color: var(--void-black);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-black);
+  border: 1px solid var(--grid-green);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--phosphor-green);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--safe-cyan);
+}
+
+/* Main Container */
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  background: 
+    radial-gradient(ellipse at center, #0a0f0a 0%, #050505 70%),
+    linear-gradient(180deg, #050505 0%, #0a1a0a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid Background */
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(var(--grid-green) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-green) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* HUD Panel Base */
+.hud-panel {
+  background: rgba(5, 5, 5, 0.95);
+  border: 1px solid var(--border-green);
+  padding: var(--spacing-md);
+  position: relative;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 0, 0.1),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--phosphor-green), transparent);
+}
+
+/* Title Styling */
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Glowing Text */
+.glow-text {
+  text-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor;
+}
+
+/* Data Labels */
+.data-label {
+  color: var(--text-green-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.data-value {
+  color: var(--phosphor-green);
+  font-size: 0.9rem;
+  font-family: var(--font-mono);
+}
+
+/* Status Indicators */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+.status-dot.safe {
+  background: var(--safe-cyan);
+  box-shadow: 0 0 10px var(--glow-cyan);
+}
+
+.status-dot.danger {
+  background: var(--danger-red);
+  box-shadow: 0 0 10px var(--glow-red);
+  animation: danger-pulse 0.5s infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes danger-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  95% { opacity: 0.7; }
+  96% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Button Styles */
+.cyber-button {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-button:hover {
+  background: var(--phosphor-green);
+  color: var(--void-black);
+  box-shadow: 0 0 20px var(--glow-green);
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cyber-button:hover::before {
+  left: 100%;
+}
+
+/* Progress Bars */
+.progress-bar {
+  height: 4px;
+  background: var(--grid-green);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--phosphor-green);
+  box-shadow: 0 0 10px var(--glow-green);
+  transition: width 0.5s ease;
+}
+
+/* Badge Styles */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.badge.safe {
+  border-color: var(--safe-cyan);
+  color: var(--safe-cyan);
+}
+
+.badge.danger {
+  border-color: var(--danger-red);
+  color: var(--danger-red);
+  animation: danger-pulse 0.5s infinite;
+}
+
+.badge.warning {
+  border-color: var(--warning-amber);
+  color: var(--warning-amber);
+}
+
+/* Dividers */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-green), transparent);
+  margin: var(--spacing-md) 0;
+}
+
+/* Tooltips */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: var(--void-black);
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}

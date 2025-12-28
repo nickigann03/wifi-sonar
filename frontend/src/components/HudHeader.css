@@ -1,0 +1,239 @@
+/**
+ * 📡 HUD Header Styles
+ */
+
+.hud-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0.98) 0%, rgba(5, 5, 5, 0.9) 100%);
+    border-bottom: 1px solid #003300;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hud-header::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            #003300 20%,
+            #00ff00 50%,
+            #003300 80%,
+            transparent 100%);
+}
+
+/* Left Section */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #00ff00;
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 10px rgba(0, 255, 0, 0.5),
+        0 0 20px rgba(0, 255, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.title-icon {
+    font-size: 24px;
+    animation: pulse-icon 2s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #00aa00;
+    letter-spacing: 2px;
+    display: flex;
+    gap: 8px;
+}
+
+.subtitle .divider {
+    color: #004400;
+}
+
+.subtitle .version {
+    color: #00ff00;
+}
+
+.subtitle .codename {
+    color: #00cccc;
+}
+
+/* Center Section */
+.header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.scan-info {
+    display: flex;
+    gap: 40px;
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.info-block .label {
+    font-size: 9px;
+    color: #006600;
+    letter-spacing: 1px;
+}
+
+.info-block .value {
+    font-size: 11px;
+    color: #00cc00;
+    letter-spacing: 1px;
+}
+
+/* Right Section */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.status-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.status-row .label {
+    font-size: 9px;
+    color: #006600;
+    letter-spacing: 1px;
+}
+
+.status-row .value {
+    font-size: 12px;
+    color: #00cc00;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.time-value {
+    color: #00ff00 !important;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.5);
+}
+
+/* Connection Status */
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #003300;
+    background: rgba(0, 50, 0, 0.2);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: blink-status 1s infinite;
+}
+
+.status-indicator.connected {
+    background: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+}
+
+.status-indicator.disconnected {
+    background: #ff6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.8);
+}
+
+@keyframes blink-status {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.status-text {
+    font-size: 10px;
+    color: #00cc00;
+    letter-spacing: 1px;
+}
+
+/* Target Counter */
+.target-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px;
+    border: 2px solid #00ff00;
+    background: rgba(0, 255, 0, 0.05);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+}
+
+.counter-label {
+    font-size: 9px;
+    color: #00aa00;
+    letter-spacing: 2px;
+}
+
+.counter-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #00ff00;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.6);
+}

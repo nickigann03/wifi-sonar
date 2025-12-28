@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>WIFI_SONAR // Network Radar Scanner</title>
+  <meta name="description"
+    content="High-tech military radar style WiFi network scanner. Real-time visualization of wireless networks with cyberpunk aesthetics." />
+  <meta name="keywords" content="wifi scanner, network radar, cyberpunk, sonar, wireless networks" />
+  <meta name="author" content="Wifi-Sonar" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="WIFI_SONAR // Network Radar Scanner" />
+  <meta property="og:description" content="High-tech military radar style WiFi network scanner" />
+  <meta property="og:type" content="website" />
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#00ff00" />
+
+  <!-- Favicon (using emoji for now) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>" />
+
+  <style>
+    /* Critical CSS for loading */
+    body {
+      margin: 0;
+      background: #050505;
+      color: #00ff00;
+      font-family: monospace;
+    }
+
+    #root {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .loading-screen {
+      text-align: center;
+      animation: pulse 1.5s infinite;
+    }
+
+    .loading-screen h1 {
+      font-size: 24px;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <div class="loading-screen">
+      <h1>📡 WIFI_SONAR</h1>
+      <p>INITIALIZING SCANNER...</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
