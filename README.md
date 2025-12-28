@@ -34,6 +34,8 @@
 
 **Wifi-Sonar** transforms your laptop into a military-grade radar system, visualizing invisible radio waves from nearby WiFi networks. Watch as the green sweep rotates across the radar, revealing network "blips" in real-time.
 
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/ff5dcb8a-a2d3-4faa-bcc7-7083f4bdb0e5" />
+
 ```
                             ╭─────────────────────────╮
                             │     WIFI NETWORKS       │
